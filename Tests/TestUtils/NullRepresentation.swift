@@ -119,4 +119,14 @@ public class NullRepresentation: MachineVHDLRepresentable, Identifiable, Equatab
             && lhs.includes == rhs.includes && lhs.machine == rhs.machine
     }
 
+    /// Hashable conformance.
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(architectureBody)
+        hasher.combine(architectureHead)
+        hasher.combine(architectureName)
+        hasher.combine(entity)
+        hasher.combine(includes)
+        hasher.combine(machine)
+    }
+
 }
